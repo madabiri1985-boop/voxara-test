@@ -8,10 +8,16 @@
     <meta name="robots" content="noindex" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <title>Voxara</title>
-    <script type="module" crossorigin src="./assets/index-C3oHhGMO.js"></script>
+    <script type="module" crossorigin src="./assets/index-CIYFtkIV.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-CDzg4clf.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><p id="waiting" style="text-align:center;padding:30vh 16px 0;font-family:Tahoma,sans-serif">در حال باز شدن…</p></div>
+    <script>(function () {
+      function say(why) { var p = document.getElementById('waiting'); if (p) p.textContent = 'برنامه باز نشد. اینترنت یا VPN را عوض کنید، یا با نسخهٔ تازهٔ کروم باز کنید. (' + why + ')'; }
+      window.addEventListener('error', function (e) { say(e.message || ((e.target && (e.target.src || e.target.href)) || '').split('/').pop() || 'error'); }, true);
+      if (!('noModule' in document.createElement('script'))) say('old browser');
+      setTimeout(function () { say('timeout'); }, 60000);
+    })();</script>
   </body>
 </html>
